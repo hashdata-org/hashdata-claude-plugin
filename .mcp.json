@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hashdata": {
+      "type": "http",
+      "url": "https://mcp.hashdata.app/mcp"
+    }
+  }
+}

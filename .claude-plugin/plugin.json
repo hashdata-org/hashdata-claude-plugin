@@ -1,0 +1,21 @@
+{
+  "name": "hashdata",
+  "displayName": "Hashdata",
+  "version": "1.0.0",
+  "description": "Create forms and checklists, analyze responses and follow up on action plans in Hashdata.",
+  "author": {
+    "name": "Hashdata",
+    "url": "https://www.hashdata.app"
+  },
+  "homepage": "https://www.hashdata.app",
+  "license": "MIT",
+  "keywords": [
+    "forms",
+    "checklists",
+    "inspections",
+    "audits",
+    "action plans",
+    "data collection"
+  ],
+  "privacyPolicyUrl": "https://www.hashdata.app/politica-de-privacidade"
+}
