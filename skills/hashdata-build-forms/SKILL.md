@@ -45,6 +45,7 @@ Order, visibility rules, page navigation, formulas, question types and publicati
 - A required comment, photo or action plan applies to every option it is on. One option cannot require it while another only allows it. A required photo is `{ "minPhotos": 1 }`. Explain this limit instead of choosing for the user.
 - Photos on answers depend on the space's plan, and an action plan on answers needs the company's action plan module. When a dryRun refuses them, say so and offer to go on without them.
 - Template forms cannot be changed. Say so instead of retrying.
+- A rule can only test questions placed before the element it controls. When the refusal names a later question, propose the reorder to the user and call `move_elements` only after they agree, then set the rule again.
 
 ## Preview and confirm
 
@@ -57,7 +58,7 @@ The tools below change collected data, many questions or what respondents see. S
 | `bulk_update_questions` | true | The previewed `changes`. Then save with `dryRun: false` and the `expectedVersion` of the preview. On a published form, pass on its `warning` about offline collection |
 | `delete_elements` | true | What depends on the elements and how many responses answered them. Formulas that use a deleted question stop working |
 | `update_element` with `text` or `html` on a text block | false | The new content replaces the whole block; pass on the formatting the preview lists in `discardedFormatting` (colors, alignment, images). Other changes save without asking |
-| `change_question_type` | true | How many collected answers will be converted. This cannot be undone |
+| `change_question_type` | true | How many collected answers will be converted. This cannot be undone. A text question with real answers becomes a select whose options are those answers: show `optionsFromAnswers`, and say when `configIgnored` is true that the `config` options were not used. `update_element` changes the options afterwards |
 | `set_formula` | false | The new formula and the variables it renames. With `recalculate: true`, collected answers are recomputed: poll `get_job_status` with the returned jobId until SUCCEEDED or FAILED |
 | `set_publication` | false | Publishing opens the public link, enables routines and removes simulated responses. Unpublishing or archiving closes the link and disables routines |
 | `simulate_responses` | false | It replaces the form's earlier simulations with 50 random responses |
